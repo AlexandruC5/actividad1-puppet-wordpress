@@ -21,6 +21,15 @@ Vagrant.configure("2") do |config|
   config.vm.provider "virtualbox" do |vb|
     vb.memory = 2048
   end
+
+  config.vm.provision "shell", name: "instalar-puppet", inline: <<-SHELL
+  if ! command -v puppet >/dev/null 2>&1; then
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y puppet-agent
+  fi
+  puppet --version
+SHELL
   
 
   # Disable automatic box update checking. If you disable this, then
