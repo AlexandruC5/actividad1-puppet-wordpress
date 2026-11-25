@@ -1,0 +1,1 @@
+notify { 'Puppet funcionando desde Vagrant': }
