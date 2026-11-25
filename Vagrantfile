@@ -30,6 +30,12 @@ Vagrant.configure("2") do |config|
   fi
   puppet --version
 SHELL
+
+config.vm.provision "puppet" do |puppet|
+  puppet.manifests_path = "manifests"
+  puppet.manifest_file  = "default.pp"
+  puppet.module_path    = "modules"
+end
   
 
   # Disable automatic box update checking. If you disable this, then
