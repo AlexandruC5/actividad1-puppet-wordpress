@@ -3,6 +3,11 @@ class wordpress (
   String $db_name,
   String $db_user,
   String $db_password,
+  String $site_url       = 'http://192.168.56.10',
+  String $site_title     = 'Blog de prueba de Alex',
+  String $admin_user     = 'admin',
+  String $admin_password = 'test12345',
+  String $admin_email    = 'test@example.com',
 ) {
 
   package { ['curl', 'unzip']:
@@ -39,4 +44,21 @@ file { "${document_root}/wp-config.php":
   mode    => '0640',
   require => Exec['extraer-wordpress'],               
 }
+
+  exec { 'instalar-wpcli':
+    command => 'curl -fsSL -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar && chmod +x /usr/local/bin/wp',
+    path    => ['/usr/bin', '/bin'],
+    creates => '/usr/local/bin/wp',               
+    require => Package['curl'],
+    provider => shell
+  }
+
+    exec { 'instalar-wordpress':
+    command     => "wp core install --path=${document_root} --url='${site_url}' --title='${site_title}' --admin_user='${admin_user}' --admin_password='${admin_password}' --admin_email='${admin_email}' --skip-email --allow-root",
+    unless      => "wp core is-installed --path=${document_root} --allow-root",           
+    path        => ['/usr/local/bin', '/usr/bin', '/bin'],
+    environment => ['LANG=C.UTF-8', 'HOME=/root'],
+    require     => [Exec['instalar-wpcli'], File["${document_root}/wp-config.php"]],
+  }
+
 }
