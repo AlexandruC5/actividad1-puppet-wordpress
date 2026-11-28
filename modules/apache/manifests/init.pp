@@ -45,10 +45,7 @@ class apache (
   }
 
     file { "${document_root}/index.html":
-    ensure  => present,
-    source  => 'puppet:///modules/apache/index.html',
-    require => File[$document_root],
-    notify  => Service['apache2'],
+    ensure  => absent,
   }
 
 

@@ -18,3 +18,10 @@ class { 'mysql':
 }
 
 Class['php'] -> Class['mysql']
+
+class { 'wordpress':
+  db_name     => $db_name,
+  db_user     => $db_user,
+  db_password => $db_password,
+}
+Class['mysql'] -> Class['wordpress']
