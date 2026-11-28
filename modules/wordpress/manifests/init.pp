@@ -30,4 +30,13 @@ class wordpress (
   refreshonly => true,
   subscribe   => Exec['extraer-wordpress'],
 }
+
+file { "${document_root}/wp-config.php":
+  ensure  => file,
+  content => template('wordpress/wp-config.php.erb'),  
+  owner   => 'www-data',
+  group   => 'www-data',
+  mode    => '0640',
+  require => Exec['extraer-wordpress'],               
+}
 }
